@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Soucoupe — Rapport de restauration 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1a1410;--bg2:#201c18;--bg3:#252019;
+  --rust:#b5451b;--amber:#c8892a;--cream:#f0ebe3;
+  --text:#d4cec6;--muted:rgba(212,206,198,0.5);
+  --border:rgba(181,69,27,0.25);--border-gold:rgba(200,137,42,0.3);
+}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg);color:var(--text);font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");opacity:0.6}
+.bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:0.06em}
+.barlow{font-family:'Barlow Condensed',sans-serif;font-weight:600}
+.mono{font-family:'Roboto Mono',monospace}
+
+/* HERO */
+.hero{position:relative;width:100%;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(0.65) contrast(1.1)}
+.hero-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(26,20,16,0) 0%,rgba(26,20,16,0.3) 40%,rgba(26,20,16,0.85) 75%,rgba(26,20,16,1) 100%)}
+.hero-content{position:relative;z-index:2;padding:40px 20px 48px;max-width:760px}
+.hero-eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:0.25em;text-transform:uppercase;color:var(--rust);margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'+';color:var(--amber);font-size:14px}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,20vw,160px);letter-spacing:0.04em;color:var(--cream);line-height:0.9;text-shadow:0 4px 32px rgba(0,0,0,0.8);margin-bottom:12px}
+.hero-subtitle{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:clamp(16px,4vw,22px);color:var(--amber);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:20px}
+.hero-divider{width:60px;height:2px;background:linear-gradient(to right,var(--rust),transparent);margin-bottom:14px}
+.hero-note{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.1em}
+
+/* TOC */
+.toc{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:28px 20px}
+.toc-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--rust);margin-bottom:16px}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.toc-list li a{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:12px;transition:color 0.2s}
+.toc-list li a:hover{color:var(--amber)}
+.toc-num{font-family:'Roboto Mono',monospace;font-size:11px;color:var(--rust);min-width:24px}
+
+/* SECTIONS */
+.section{padding:60px 20px;max-width:760px;margin:0 auto;opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.section.visible{opacity:1;transform:none}
+.section-header{margin-bottom:36px;padding-left:18px;border-left:3px solid var(--rust);position:relative}
+.section-number{position:absolute;left:-8px;top:-40px;font-family:'Bebas Neue',sans-serif;font-size:120px;color:rgba(181,69,27,0.06);line-height:1;pointer-events:none}
+.section-label{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--rust);margin-bottom:6px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,9vw,58px);letter-spacing:0.05em;color:var(--cream);line-height:1}
+
+/* TEXT */
+.body-text{font-family:'Lora',serif;font-size:17px;line-height:1.8;color:var(--text);margin-bottom:24px}
+.body-text p{margin-bottom:16px}
+.body-text ul,.body-text ol{padding-left:20px;margin-bottom:16px}
+.body-text li{margin-bottom:8px}
+.subsection-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin:36px 0 14px;padding-bottom:6px;border-bottom:1px solid var(--border-gold)}
+
+/* BLOCKS */
+.warning-block{background:rgba(181,69,27,0.08);border:1px solid rgba(181,69,27,0.3);border-left:4px solid var(--rust);border-radius:4px;padding:20px;margin:28px 0}
+.warning-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--rust);margin-bottom:8px}
+.warning-text{font-family:'Lora',serif;font-size:15px;line-height:1.65;color:rgba(240,235,227,0.75);font-style:italic}
+.highlight-block{background:rgba(200,137,42,0.07);border:1px solid rgba(200,137,42,0.2);border-left:4px solid var(--amber);border-radius:4px;padding:20px;margin:28px 0}
+.highlight-text{font-family:'Lora',serif;font-size:16px;line-height:1.7;color:var(--cream)}
+.critical-block{background:rgba(181,69,27,0.12);border:1px solid rgba(181,69,27,0.4);border-radius:6px;padding:28px 24px;margin:32px 0;position:relative;overflow:hidden}
+.critical-block::before{content:'!';position:absolute;right:-10px;top:-30px;font-family:'Bebas Neue',sans-serif;font-size:160px;color:rgba(181,69,27,0.06);line-height:1}
+.critical-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.3em;text-transform:uppercase;color:var(--rust);margin-bottom:12px}
+.critical-text{font-family:'Lora',serif;font-size:17px;line-height:1.8;color:var(--cream)}
+
+/* PRODUCT CARDS */
+.product-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:20px}
+.product-card-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--rust);padding:10px 16px 0}
+.product-card-name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--cream);padding:4px 16px 12px;border-bottom:1px solid var(--border)}
+.product-tag{display:inline-block;font-family:'Roboto Mono',monospace;font-size:10px;color:var(--amber);background:rgba(200,137,42,0.1);border:1px solid rgba(200,137,42,0.25);border-radius:2px;padding:3px 8px;margin:12px 16px 16px;letter-spacing:0.1em}
+.product-desc{font-family:'Lora',serif;font-size:15px;color:var(--text);line-height:1.65;padding:0 16px 16px}
+
+/* IMAGES */
+.img-full{width:100%;display:block;border-radius:4px;margin:20px 0}
+.img-caption{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:12px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);padding:8px 0 4px;border-bottom:1px solid var(--border);margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.img-caption::before{content:'▸';color:var(--rust);font-size:10px}
+.img-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.img-pair img{width:100%;border-radius:4px;display:block}
+.img-grid-3{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.img-grid-3 img{width:100%;border-radius:4px;display:block}
+.img-grid-2x2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.img-grid-2x2 img{width:100%;border-radius:4px;display:block}
+
+/* SCHEMA */
+.schema-block{background:var(--bg3);border:1px solid var(--border-gold);border-radius:6px;padding:20px;margin:32px 0}
+.schema-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.schema-title::before{content:'+';width:20px;height:20px;border:1px solid var(--amber);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--amber);flex-shrink:0}
+.schema-block img{width:100%;display:block;border-radius:3px;background:#fff;padding:8px}
+
+/* MISC */
+.sep{border:none;border-top:1px solid var(--border);margin:0}
+.sep-dotted{border:none;border-top:1px dashed rgba(181,69,27,0.2);margin:32px 0}
+.tech-spec{font-family:'Roboto Mono',monospace;font-size:12px;color:var(--rust);letter-spacing:0.08em;background:rgba(181,69,27,0.06);border-left:2px solid var(--rust);padding:6px 12px;margin:12px 0;display:inline-block}
+
+@media(min-width:768px){
+  .hero-content{padding:60px 40px 72px}
+  .section{padding:80px 40px}
+  .img-grid-3{grid-template-columns:repeat(3,1fr)}
+  .toc{padding:40px}
+  .toc-list{flex-direction:row;flex-wrap:wrap;gap:12px 32px}
+}
+@media(min-width:1024px){
+  .section{padding:100px 60px;max-width:900px}
+  .hero-content{padding:80px 60px 96px;max-width:900px}
+  .toc{padding:48px 60px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <img class="hero-img" src="assets/la-soucoupe.jpg" alt="La Soucoupe">
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Havana Resort · Maricourt, Québec</div>
+    <h1 class="hero-title bebas">La Soucoupe</h1>
+    <div class="hero-subtitle">Rapport d'état et plan de restauration</div>
+    <div class="hero-divider"></div>
+    <div class="hero-note">DOCUMENT PRÉPARÉ POUR ÉVALUATION &mdash; 2026 &mdash; CONFIDENTIEL</div>
+  </div>
+</section>
+
+<nav class="toc">
+  <div class="toc-title">Table des matières</div>
+  <ul class="toc-list">
+    <li><a href="#s1"><span class="toc-num">01</span>État actuel</a></li>
+    <li><a href="#s2"><span class="toc-num">02</span>Actions immédiates</a></li>
+    <li><a href="#s3"><span class="toc-num">03</span>Surface inférieure</a></li>
+    <li><a href="#s4"><span class="toc-num">04</span>Surface extérieure</a></li>
+    <li><a href="#s5"><span class="toc-num">05</span>Intérieur</a></li>
+    <li><a href="#s6"><span class="toc-num">06</span>Considérations</a></li>
+  </ul>
+</nav>
+
+<!-- S1 -->
+<article id="s1" class="section">
+  <div class="section-header">
+    <div class="section-number">01</div>
+    <div class="section-label">Section 01</div>
+    <h2 class="section-title bebas">État actuel</h2>
+  </div>
+  <div class="body-text">
+    <p>La soucoupe présente des signes de détérioration avancée. L'infiltration d'eau constitue la principale menace.</p>
+    <p>Quant à la structure portante, je n'ai pas les connaissances techniques pour évaluer si elle est suffisamment résistante ou si elle est en état optimal pour recevoir des personnes.</p>
+  </div>
+  <img class="img-full" src="assets/structure-interieure-radiale.jpg" alt="Structure intérieure radiale">
+  <div class="img-caption">Structure intérieure — vue depuis le sol · Armature radiale en bois</div>
+  <div class="subsection-title">Infiltration d'eau et humidité</div>
+  <div class="body-text">
+    <p>On observe la présence d'eau stagnante à l'intérieur de la structure. Le contreplaqué présente une saturation critique d'humidité, avec des zones de moisissure noire qui affectent la résistance du bois.</p>
+    <p>Le revêtement extérieur de mastic et de peinture est entièrement décollé — il n'en reste que des traces. Le mastic utilisé lors des travaux antérieurs était à base de matériaux rigides (type carrosserie), qui ont fissuré par manque de flexibilité thermique.</p>
+    <p>Le plancher intérieur semble être uniquement la base de bois sur laquelle s'appuyait le revêtement de sol. Ce bois est humide, en mauvais état, et présente des ouvertures par endroits. Il paraît reposer sur des tirants en fer qui font partie de la structure portante de l'ensemble.</p>
+    <p>Les revêtements muraux intérieurs ont été entièrement retirés. Il ne reste que les supports de bois sur lesquels ils s'appuyaient et se nivelaient — ces supports sont couverts de vis et de résidus d'anciens revêtements, mais semblent en bon état une fois nettoyés.</p>
+    <p>L'escalier est complètement décollé de la surface inférieure du platillo. Il était ancré au revêtement intérieur et fait partie de la structure qui soutient l'ensemble.</p>
+  </div>
+  <div class="img-pair">
+    <div>
+      <img src="assets/humidite-visible.jpg" alt="Humidité visible">
+      <div class="img-caption">Humidité et décollements</div>
+    </div>
+    <div>
+      <img src="assets/supports-interieurs.jpg" alt="Supports intérieurs">
+      <div class="img-caption">Supports et résidus</div>
+    </div>
+  </div>
+</article>
+
+<hr class="sep">
+
+<!-- S2 -->
+<article id="s2" class="section">
+  <div class="section-header">
+    <div class="section-number">02</div>
+    <div class="section-label">Section 02</div>
+    <h2 class="section-title bebas">Actions immédiates</h2>
+  </div>
+  <div class="body-text">
+    <p>Sécher complètement l'intérieur de la soucoupe et tout le bois possible. À cette fin, les deux ventilateurs présents à l'intérieur ont été branchés et resteront en marche durant la journée.</p>
+    <p>L'objectif prioritaire est de mettre fin aux infiltrations d'eau en appliquant une imperméabilisation complète. C'est l'intervention la plus urgente.</p>
+  </div>
+  <div class="warning-block">
+    <div class="warning-label">⚠ Note importante</div>
+    <div class="warning-text">Toutes les images présentées ici sont fournies à titre illustratif uniquement. Les produits réels utilisés pourront être similaires ou de marques différentes.</div>
+  </div>
+  <div class="subsection-title">Solutions d'imperméabilisation</div>
+  <div class="body-text"><p>Il existe des solutions plus efficaces que d'autres, et certaines plus économiques. Voici les options considérées :</p></div>
+
+  <!-- Option 1 — Caoutchouc liquide -->
+  <div class="product-card">
+    <div class="product-card-label">Option 1</div>
+    <div class="product-card-name">Caoutchouc liquide · Liquid Rubber</div>
+    <div class="product-tag">Option flexible · Bonne adhérence sur bois</div>
+    <div class="img-grid-2x2" style="padding:0 16px 16px">
+      <img src="assets/liquid-rubber-waterproof-sealant.jpg" alt="Liquid Rubber Waterproof Sealant">
+      <img src="assets/liquid-rubber-polyurethane-deck-coating.jpg" alt="Liquid Rubber Polyurethane Deck Coating">
+      <img src="assets/trail-rv-roof-coating.jpg" alt="Trail RV Roof Coating">
+      <img src="assets/elastolock-waterproof-rubber.jpg" alt="ElastoLock Waterproof Rubber">
+    </div>
+  </div>
+
+  <!-- Option 2 — Enduit bitumineux -->
+  <div class="product-card">
+    <div class="product-card-label">Option 2</div>
+    <div class="product-card-name">Enduit bitumineux · Peinture asphalte</div>
+    <div class="product-tag">Option économique · Usage toiture et fondation</div>
+    <div class="product-desc">Connu sous différents noms selon les régions : enduit bitumineux, scellant à asphalte, émulsion d'asphalte.</div>
+    <div class="img-pair" style="padding:0 16px 16px">
+      <img src="assets/ferber-painting-bituminous-foundation-sealant.webp" alt="Ferber Painting Bituminous Foundation Sealant">
+      <img src="assets/alcm-asphalt-roof-primer.jpg" alt="ALCM Asphalt Roof Primer">
+    </div>
+  </div>
+
+  <!-- Option 3 — Gamme Henry -->
+  <div class="product-card">
+    <div class="product-card-label">Option 3</div>
+    <div class="product-card-name">Gamme Henry — Produits similaires</div>
+    <div class="product-tag">Produits équivalents disponibles en quincaillerie</div>
+    <div class="img-grid-2x2" style="padding:0 16px 16px">
+      <img src="assets/henry-roof-seal.png" alt="Henry Roof Seal">
+      <img src="assets/henry-plastic-roof-cement-810-20.png" alt="Henry Plastic Roof Cement 810-20">
+    </div>
+  </div>
+
+  <!-- Option 4 — Henry Aqua-Bloc -->
+  <div class="product-card">
+    <div class="product-card-label">Option 4 — Recommandée</div>
+    <div class="product-card-name">Henry Aqua-Bloc 770-06</div>
+    <div class="product-tag">Imperméabilisation 4 saisons · Recommandé pour le Québec</div>
+    <img src="assets/henry-aqua-bloc-770-06.png" alt="Henry Aqua-Bloc 770-06" style="width:100%;display:block;padding:0 16px 16px">
+  </div>
+
+  <div class="highlight-block">
+    <div class="highlight-text">Une fois la barrière contre l'eau en place, on pourra avancer sur l'ensemble des autres travaux.</div>
+  </div>
+</article>
+
+<hr class="sep">
+
+<!-- S3 -->
+<article id="s3" class="section">
+  <div class="section-header">
+    <div class="section-number">03</div>
+    <div class="section-label">Section 03</div>
+    <h2 class="section-title bebas">Surface inférieure</h2>
+  </div>
+  <div class="body-text">
+    <p>Il faut stabiliser et redonner sa forme à toute la surface inférieure du platillo, qui s'est déformée sous l'effet de l'eau, de l'humidité et des cycles de gel/dégel du Québec.</p>
+    <p>Je retiens la suggestion de soulever uniformément toute la surface avec des crics hydrauliques et d'installer des panneaux de contreplaqué pour la rehausser et la consolider.</p>
+    <p>Cette solution reste difficile à visualiser pour moi. Je me pose la question de ce qu'on pourra faire ensuite pour obtenir une surface plane, nivelée, avec un fini lustré, prête à s'intégrer au reste du platillo.</p>
+  </div>
+  <div style="border-radius:8px;overflow:hidden;margin:24px 0">
+    <img src="assets/surface-inferieure-vue-exterieure.jpg" alt="Surface inférieure — vue extérieure" style="width:100%;display:block">
+  </div>
+  <div class="subsection-title">Relevés et détails de surface</div>
+  <div class="img-pair">
+    <div><img src="assets/mesure-ruban.jpg" alt="Mesure ruban"><div class="img-caption">Prise de mesure</div></div>
+    <div><img src="assets/detail-bois.jpg" alt="Détail bois"><div class="img-caption">Détail · bois et mesures</div></div>
+  </div>
+</article>
+
+<hr class="sep">
+
+<!-- S4 -->
+<article id="s4" class="section">
+  <div class="section-header">
+    <div class="section-number">04</div>
+    <div class="section-label">Section 04</div>
+    <h2 class="section-title bebas">Surface extérieure</h2>
+  </div>
+  <div class="body-text">
+    <p>Après avoir appliqué les couches nécessaires d'imperméabilisation, le traitement de surface se fera de manière mixte :</p>
+    <p>Dans les zones de plus forte irrégularité — fissures profondes ou dénivellations importantes — on travaillera avec de la mousse de polyuréthane expansée.</p>
+  </div>
+  <div class="img-pair">
+    <img src="assets/great-stuff-gaps-cracks.png" alt="Great Stuff Gaps & Cracks">
+    <img src="assets/great-stuff-big-gap-filler.png" alt="Great Stuff Big Gap Filler">
+  </div>
+  <div class="img-caption">Great Stuff Gaps &amp; Cracks · Big Gap Filler</div>
+  <div class="body-text">
+    <p>Pour niveler les décalages laissés par le contreplaqué sur la surface du platillo, on utilisera un remplissage flexible, comme un mastic polyuréthane.</p>
+    <p>Le mastic utilisé précédemment était de type polyester ou époxy — trop rigide pour le mouvement naturel du bois, et sans maillage ni fibre de renforcement. C'est pour ça que des fissures sont apparues : le matériau ne pouvait pas absorber la dilatation et la contraction thermique entre l'été et l'hiver.</p>
+  </div>
+  <div class="img-pair">
+    <img src="assets/fissures-et-decollements.jpg" alt="Fissures et décollements">
+    <img src="assets/fragment-de-bois-etat-de-degradation.jpg" alt="Fragment de bois — état de dégradation">
+  </div>
+  <div class="sep-dotted"></div>
+  <div class="subsection-title">Option économique — Mélange maison</div>
+  <div class="body-text">
+    <p>Une autre option pour réduire les coûts serait de préparer des mélanges maison à base de poudre de sciure — de préférence de la poussière de MDF — combinée avec du Blanc de Meudon et de la colle blanche.</p>
+  </div>
+  <div class="img-grid-2x2">
+    <img src="assets/mdf-west-fraser.webp" alt="MDF West Fraser">
+    <img src="assets/blanc-de-meudon.webp" alt="Blanc de Meudon">
+    <img src="assets/poudre-de-blanc-de-meudon.jpg" alt="Poudre de Blanc de Meudon">
+    <img src="assets/lepage-colle-blanche.png" alt="LePage colle blanche">
+  </div>
+  <div class="img-caption">Matériaux · MDF · Blanc de Meudon · mastic polyester · résine fibre de verre</div>
+  <div class="subsection-title">Finition</div>
+  <div class="body-text">
+    <p>Une fois la surface aplanie, on pourra appliquer des couches successives de mastic pour obtenir un fini poli, prêt à recevoir une peinture polyuréthane.</p>
+    <p>Le résultat final devrait ressembler à l'état d'origine, à la différence près que tous les matériaux utilisés seront flexibles.</p>
+  </div>
+  <div class="subsection-title">Ma recommandation</div>
+  <div class="highlight-block">
+    <div class="highlight-text">Pour un travail solide et durable dans le temps, je recommande — avant d'appliquer la finition finale — de poser une couche de fibre de verre avec résine époxy ou polyester, puis de terminer avec un mastic polyester ou époxy pour un fini brillant et lisse.</div>
+  </div>
+  <div class="img-grid-2x2">
+    <div><img src="assets/fibre-de-verre-mat.jpg" alt="Fibre de verre — mat"><div class="img-caption">Mat de fibre de verre</div></div>
+    <div><img src="assets/master-troton-onyx.webp" alt="Master Troton Onyx"><div class="img-caption">Master Troton Onyx · mastic polyester</div></div>
+    <div><img src="assets/fiberglass-resin.jpg" alt="Fiberglass Resin"><div class="img-caption">Résine polyester · fibre de verre</div></div>
+    <div><img src="assets/west-system-105-epoxy-resin.jpg" alt="West System 105 Epoxy Resin"><div class="img-caption">West System 105 · résine époxy</div></div>
+  </div>
+  <div class="subsection-title">État actuel — surface extérieure</div>
+  <div class="img-grid-2x2">
+    <div><img src="assets/ext-1.jpg" alt="Ext 1"><div class="img-caption">État général</div></div>
+    <div><img src="assets/ext-2.jpg" alt="Ext 2"><div class="img-caption">Décollements</div></div>
+    <div><img src="assets/ext-3.jpg" alt="Ext 3"><div class="img-caption">Fissures</div></div>
+    <div><img src="assets/ext-4.jpg" alt="Ext 4"><div class="img-caption">Vue d'ensemble</div></div>
+  </div>
+</article>
+
+<hr class="sep">
+
+<!-- S5 -->
+<article id="s5" class="section">
+  <div class="section-header">
+    <div class="section-number">05</div>
+    <div class="section-label">Section 05</div>
+    <h2 class="section-title bebas">Intérieur</h2>
+  </div>
+  <div class="body-text">
+    <p>Pour les murs intérieurs, on les reconstruira avec un matériau flexible en bois comme du MDF ou du contreplaqué mince, avec les finitions au mastic à bois ou aux enduits de type joint compound.</p>
+    <p>Pour le plancher, on utilisera le matériau disponible selon les circonstances.</p>
+  </div>
+  <div class="img-pair" style="margin-top:16px">
+    <img src="assets/structure-interieure-etat-actuel.jpg" alt="Structure intérieure — état actuel">
+    <img src="assets/vue-radiale-interieure.jpg" alt="Vue radiale intérieure">
+  </div>
+</article>
+
+<hr class="sep">
+
+<!-- S6 -->
+<article id="s6" class="section">
+  <div class="section-header">
+    <div class="section-number">06</div>
+    <div class="section-label">Section 06 · Critique</div>
+    <h2 class="section-title bebas">Considérations</h2>
+  </div>
+  <div class="critical-block">
+    <div class="critical-label">Point critique — à résoudre</div>
+    <div class="critical-text">
+      <p>Ce qui me préoccupe le plus, c'est comment on va gérer le repositionnement de la surface inférieure du platillo.</p><br>
+      <p>C'est une surface d'environ <strong>60 m²</strong> suspendue dans les airs, complètement décollée du périmètre de l'escalier. En plus d'être grande et lourde, la finition va encore ajouter du poids.</p><br>
+      <p>Et le plus difficile : cette surface doit être parfaitement nivelée, avec des imperfections inférieures à <strong>un demi-millimètre</strong> d'épaisseur — car c'est précisément la partie la plus visible, celle qui est la plus près des yeux.</p>
+    </div>
+  </div>
+  <div class="schema-block">
+    <div class="schema-title">Référence — Section transversale</div>
+    <img src="assets/schema-technique.png" alt="Schéma technique">
+  </div>
+  <div class="body-text" style="margin-top:32px;padding-top:32px;border-top:1px solid var(--border)">
+    <p style="font-family:'Roboto Mono',monospace;font-size:12px;color:var(--muted);letter-spacing:0.08em">DOCUMENT PRÉPARÉ POUR ÉVALUATION &mdash; HAVANA RESORT &mdash; MARICOURT, QUÉBEC &mdash; 2026</p>
+  </div>
+</article>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)} });
+},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.section').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
